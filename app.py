@@ -309,10 +309,20 @@ if hits_file and getnet_file:
             if 'Conta' not in df_hits.columns: df_hits['Conta'] = ''
                 
             df_hits = df_hits.rename(columns={
-                'Autorização': 'Auto_H', 'Documento': 'CV_H', 'Valor': 'Valor_H', 
-                'Data': 'Data_H', 'Pagamento': 'Pagamento', 'Tipo de Pagamento': 'Modalidade_H', 
-                'Usuário': 'Usuário', 'Conta': 'Conta'
+                'NSU': 'CV_H',
+                'Autorização': 'Auto_H',
+                'Inf. Adicional': 'Auto_H', 
+                'Documento': 'CV_H',
+                'Valor': 'Valor_H', 
+                'Data': 'Data_H',
+                'Pagamento': 'Pagamento',
+                'Tipo de Pagamento': 'Modalidade_H', 
+                'Usuário': 'Usuário',
+                'Conta': 'Conta'
             })
+
+            if 'Auto_H' not in df_hits.columns: df_hits['Auto_H'] = ''
+            if 'CV_H' not in df_hits.columns: df_hits['CV_H'] = ''
             
             df_hits['Usuário'] = df_hits['Usuário'].apply(formatar_usuario)
 
